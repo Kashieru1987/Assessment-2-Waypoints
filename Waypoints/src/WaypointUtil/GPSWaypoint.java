@@ -23,8 +23,8 @@ public class GPSWaypoint extends Waypoint {
 	 * @param elevation arbitrary height
 	 * @param data      additional data
 	 */
-	private GPSWaypoint(String name, String code, String longitude, String latitude, String elevation, List<String> data) {
-		super(name, code, longitude, latitude, elevation);
+	private GPSWaypoint(int ID, String name, String code, String longitude, String latitude, String elevation, List<String> data) {
+		super(ID, name, code, longitude, latitude, elevation);
 		this.data = data;
 	}
 
@@ -41,7 +41,7 @@ public class GPSWaypoint extends Waypoint {
 		final Map<Integer, String> headerMap = mapHeader(file[0]);
 
 		for(int i = 1; i < file.length; i++) {
-			final Waypoint waypoint = parseLine(file[i], headerMap);
+			final Waypoint waypoint = parseLine(file[i], headerMap, i);
 
 			if(waypoint == null)
 				continue;
@@ -59,8 +59,8 @@ public class GPSWaypoint extends Waypoint {
 	 * @param headerMap the header map that matches the data points to the GPSWaypoint fields
 	 * @return a GPSWaypoint parsed from the line
 	 */
-	private static Waypoint parseLine(String line, Map<Integer, String> headerMap) {
-		return parseLine(line.split(","), headerMap);
+	private static Waypoint parseLine(String line, Map<Integer, String> headerMap, int ID) {
+		return parseLine(line.split(","), headerMap, ID);
 	}
 
 	/**
@@ -71,7 +71,7 @@ public class GPSWaypoint extends Waypoint {
 	 * @param headerMap the header map that matches the data points to the GPSWaypoint fields
 	 * @return a GPSWaypoint parsed from the line
 	 */
-	private static Waypoint parseLine(String[] line, Map<Integer, String> headerMap) {
+	private static Waypoint parseLine(String[] line, Map<Integer, String> headerMap, int ID) {
 		String name = "";
 		String code = "";
 		String latitude = "";
@@ -96,7 +96,7 @@ public class GPSWaypoint extends Waypoint {
 			}
 		}
 
-		return new GPSWaypoint(name, code, longitude, latitude, elevation, data);
+		return new GPSWaypoint(ID, name, code, longitude, latitude, elevation, data);
 	}
 
 	/**

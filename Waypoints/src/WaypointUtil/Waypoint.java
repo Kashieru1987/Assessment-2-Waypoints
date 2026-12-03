@@ -6,6 +6,7 @@ package WaypointUtil;
  */
 public abstract class Waypoint {
 
+	private final int ID;
 	private final String name;
 	private final String code;
 	private final String posX; // arbitrary
@@ -21,12 +22,17 @@ public abstract class Waypoint {
 	 * @param posY   arbitrary y position
 	 * @param height arbitrary height
 	 */
-	protected Waypoint(String name, String code, String posX, String posY, String height) {
+	protected Waypoint(int ID, String name, String code, String posX, String posY, String height) {
+		this.ID = ID;
 		this.name = name;
 		this.code = code;
 		this.posX = posX;
 		this.posY = posY;
 		this.height = height;
+	}
+
+	public int getID() {
+		return this.ID;
 	}
 
 	public String getName() {
@@ -93,7 +99,8 @@ public abstract class Waypoint {
 
 	@Override
 	public String toString() {
-		return "{"+getName()
+		return "{"+getID()
+				+","+getName()
 				+","+getCode()
 				+",pos["+getPosX()+","+getPosY()+"]"
 				+",h:"+getHeightInMeters()+"m"
