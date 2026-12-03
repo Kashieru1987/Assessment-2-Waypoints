@@ -91,6 +91,7 @@ public class GPSWaypoint extends Waypoint {
 				case "latitude" -> latitude = line[i];
 				case "longitude" -> longitude = line[i];
 				case "elevation" -> elevation = line[i];
+				case "discard" -> {}
 				default -> data.add(line[i]);
 			}
 		}
@@ -127,6 +128,7 @@ public class GPSWaypoint extends Waypoint {
 				case "lat" -> headerMap.put(i, "latitude");
 				case "ele" -> headerMap.put(i, "elevation");
 				case "des" -> headerMap.put(i, "description");
+				case "cou", "sty", "rwd", "rwl", "fre" -> headerMap.put(i, "discard");
 			}
 		}
 
